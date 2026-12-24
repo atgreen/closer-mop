@@ -37,6 +37,7 @@
   ;; provides, so each c2mop: name IS the implementation's function.
   #+egcl
   (:import-from #:egcl-mop
+   #:funcallable-standard-class
    #:forward-referenced-class
 
    #:class-direct-slots
