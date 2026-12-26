@@ -81,11 +81,17 @@ For details on what has or has not been fixed, see the accompanying file feature
 
 ## EGCL port
 
-This fork follows https://codeberg.org/pcostanza/closer-mop. Its EGCL
-adapter exposes the existing slot inspection functions and
-`set-funcallable-instance-function`, including the callable class designator
-used by cl-iparse. EGCL accepts class designators; it does not yet provide the
-complete metaobject protocol. Unimplemented protocol functions remain unavailable.
+This fork follows https://codeberg.org/pcostanza/closer-mop. On EGCL,
+closer-mop imports every metaobject class, reader and protocol generic
+function that EGCL's `EGCL-MOP` package provides, so a method on
+`c2mop:slot-value-using-class` or `c2mop:compute-slots` specializes the
+function EGCL itself calls. `set-funcallable-instance-function` comes from
+`EGCL-EXT`. EGCL accepts class designators where AMOP takes class
+metaobjects. The dependent-maintenance, discriminating-function and
+method-lambda protocols are not provided, so those `c2mop:` names stay
+undefined.
 
-Run `tests/egcl.lisp` after loading the system to check inherited slot inspection
-and callable instances. The same checks run on SBCL.
+Run `tests/egcl.lisp` after loading the system. It checks slot inspection,
+callable instances, generic-function and method introspection, and
+user metaclasses that specialize slot access and `compute-slots`. The same
+checks run on SBCL.

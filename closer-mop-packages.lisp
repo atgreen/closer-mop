@@ -37,8 +37,33 @@
   ;; provides, so each c2mop: name IS the implementation's function.
   #+egcl
   (:import-from #:egcl-mop
+   #:direct-slot-definition
+   #:effective-slot-definition
+   #:eql-specializer
    #:funcallable-standard-class
    #:forward-referenced-class
+   #:metaobject
+   #:slot-definition
+   #:specializer
+   #:standard-direct-slot-definition
+   #:standard-effective-slot-definition
+   #:standard-slot-definition
+
+   #:class-default-initargs
+   #:class-direct-default-initargs
+   #:class-prototype
+   #:compute-class-precedence-list
+   #:compute-default-initargs
+   #:compute-effective-slot-definition
+   #:compute-slots
+   #:direct-slot-definition-class
+   #:effective-slot-definition-class
+   #:ensure-class
+   #:slot-boundp-using-class
+   #:slot-definition-initfunction
+   #:slot-definition-location
+   #:slot-makunbound-using-class
+   #:slot-value-using-class
 
    #:class-direct-slots
    #:class-direct-subclasses
